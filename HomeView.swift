@@ -87,6 +87,9 @@ struct HomeView: View {
         .onAppear {
             ensureDay()
             health.requestAuthorization()
+            health.startDailySync {
+                Task { await refreshActivity() }
+            }
             Task { await refreshActivity() }
         }
         .onChange(of: selectedDate) { _, _ in
@@ -282,9 +285,30 @@ struct HomeView: View {
                 Text("Health data isn’t available on this device.")
                     .font(AppFont.sora(12))
                     .foregroundStyle(AppColor.muted)
+            } else {
+                HStack(spacing: 6) {
+                    Image(systemName: health.authorizationDenied ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                        .font(.system(size: 12, weight: .semibold))
+                    Text(healthLine)
+                        .font(AppFont.sora(12))
+                }
+                .foregroundStyle(health.authorizationDenied ? AppColor.red : AppColor.muted)
             }
         }
         .padding(.bottom, 16)
+    }
+
+    private var healthLine: String {
+        if health.authorizationDenied {
+            return "Apple Health access is off. Enable it in Settings to sync Apple Watch data."
+        }
+        if let error = health.lastSyncError {
+            return "Apple Health sync needs attention: \(error)"
+        }
+        if let sync = health.lastSyncDate {
+            return "Apple Health synced \(sync.formatted(date: .omitted, time: .shortened))"
+        }
+        return "Apple Health sync is ready for Apple Watch activity."
     }
 
     private func workoutTile(icon: String, value: String, unit: String) -> some View {

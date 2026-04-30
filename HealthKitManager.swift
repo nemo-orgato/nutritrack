@@ -10,15 +10,20 @@ struct ActivitySummary: Sendable {
 @MainActor
 final class HealthKitManager: ObservableObject {
     private let store = HKHealthStore()
+    private var observerQueries: [HKObserverQuery] = []
+    private var onHealthDataChanged: (() -> Void)?
 
     @Published var authorizationDenied: Bool = false
     @Published var isAuthorized: Bool = false
+    @Published var lastSyncDate: Date?
+    @Published var lastSyncError: String?
 
     private var readTypes: Set<HKObjectType> {
         [
             HKObjectType.quantityType(forIdentifier: .stepCount)!,
             HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
             HKObjectType.quantityType(forIdentifier: .appleExerciseTime)!,
+            HKObjectType.quantityType(forIdentifier: .bodyMass)!,
             HKObjectType.workoutType(),
         ]
     }
@@ -40,6 +45,59 @@ final class HealthKitManager: ObservableObject {
                 let status = self.store.authorizationStatus(for: sampleType)
                 self.isAuthorized = status == .sharingAuthorized
                 self.authorizationDenied = status == .sharingDenied
+                self.enableBackgroundDelivery()
+            }
+        }
+    }
+
+    func startDailySync(onUpdate: @escaping () -> Void) {
+        guard isHealthDataAvailable else { return }
+        onHealthDataChanged = onUpdate
+        guard observerQueries.isEmpty else { return }
+
+        let observedTypes: [HKSampleType] = [
+            HKObjectType.quantityType(forIdentifier: .stepCount)!,
+            HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
+            HKObjectType.quantityType(forIdentifier: .appleExerciseTime)!,
+            HKObjectType.workoutType(),
+        ]
+
+        for type in observedTypes {
+            let query = HKObserverQuery(sampleType: type, predicate: nil) { [weak self] _, completion, error in
+                Task { @MainActor in
+                    if let error {
+                        self?.lastSyncError = error.localizedDescription
+                    } else {
+                        self?.lastSyncDate = Date()
+                        self?.lastSyncError = nil
+                        self?.onHealthDataChanged?()
+                    }
+                    completion()
+                }
+            }
+            observerQueries.append(query)
+            store.execute(query)
+        }
+        enableBackgroundDelivery()
+    }
+
+    private func enableBackgroundDelivery() {
+        guard isHealthDataAvailable else { return }
+        let types: [HKSampleType] = [
+            HKObjectType.quantityType(forIdentifier: .stepCount)!,
+            HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
+            HKObjectType.quantityType(forIdentifier: .appleExerciseTime)!,
+            HKObjectType.workoutType(),
+        ]
+        for type in types {
+            store.enableBackgroundDelivery(for: type, frequency: .hourly) { [weak self] success, error in
+                Task { @MainActor in
+                    if let error {
+                        self?.lastSyncError = error.localizedDescription
+                    } else if success {
+                        self?.lastSyncError = nil
+                    }
+                }
             }
         }
     }
@@ -83,6 +141,28 @@ final class HealthKitManager: ObservableObject {
                 }
                 let sum = result?.sumQuantity()?.doubleValue(for: unit) ?? 0
                 continuation.resume(returning: sum)
+            }
+            store.execute(query)
+        }
+    }
+
+    func fetchLatestBodyMass() async throws -> (kg: Double, date: Date)? {
+        guard isHealthDataAvailable else { return nil }
+        guard let type = HKQuantityType.quantityType(forIdentifier: .bodyMass) else { return nil }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            let sort = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
+            let query = HKSampleQuery(sampleType: type, predicate: nil, limit: 1, sortDescriptors: [sort]) { _, samples, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                guard let sample = samples?.first as? HKQuantitySample else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+                let kg = sample.quantity.doubleValue(for: .gramUnit(with: .kilo))
+                continuation.resume(returning: (kg: kg, date: sample.startDate))
             }
             store.execute(query)
         }

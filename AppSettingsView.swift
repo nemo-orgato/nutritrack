@@ -4,6 +4,7 @@ import SwiftUI
 struct AppSettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Binding var toast: String?
+    @StateObject private var health = HealthKitManager()
 
     @State private var showCalorieGoal = false
     @State private var showMacroGoal = false
@@ -122,6 +123,22 @@ struct AppSettingsView: View {
                             Rectangle().fill(AppColor.border).frame(height: 1)
 
                             Button {
+                                syncLatestWeightFromHealth()
+                            } label: {
+                                HStack {
+                                    Text("Import latest Apple Health weight")
+                                        .font(AppFont.sora(14, weight: .medium))
+                                        .foregroundStyle(AppColor.text)
+                                    Spacer()
+                                    Image(systemName: "arrow.down.circle")
+                                        .foregroundStyle(AppColor.muted)
+                                }
+                                .padding(.vertical, 14)
+                            }
+
+                            Rectangle().fill(AppColor.border).frame(height: 1)
+
+                            Button {
                                 resetAll()
                             } label: {
                                 HStack {
@@ -159,6 +176,23 @@ struct AppSettingsView: View {
             }
             .sheet(isPresented: $showProfile) {
                 ProfileSheet(settings: settings, toast: $toast, onDismiss: { showProfile = false })
+            }
+        }
+    }
+
+    private func syncLatestWeightFromHealth() {
+        health.requestAuthorization()
+        Task {
+            do {
+                guard let latest = try await health.fetchLatestBodyMass() else {
+                    toast = "No Apple Health weight found"
+                    return
+                }
+                _ = try Persistence.upsertWeight(for: latest.date, kg: latest.kg, note: "Imported from Apple Health", in: modelContext)
+                try modelContext.save()
+                toast = "Imported latest Apple Health weight"
+            } catch {
+                toast = "Apple Health import failed"
             }
         }
     }

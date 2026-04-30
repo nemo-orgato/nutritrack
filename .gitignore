@@ -1,2 +1,21 @@
-.vercel
-.env.local
+.DS_Store
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Xcode local state and build outputs
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+*.xcresult
+
+# Swift tooling caches
+.build/
+.swiftpm/
+
+# Removed web app artifacts should never come back
+node_modules/
+dist/
+.vercel/

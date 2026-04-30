@@ -7,6 +7,6 @@ struct NutriTrackApp: App {
         WindowGroup {
             RootTabView()
         }
-        .modelContainer(for: UserSettings.self, CustomFood.self, DayLog.self, MealEntry.self, WeightEntry.self)
+        .modelContainer(for: [UserSettings.self, CustomFood.self, DayLog.self, MealEntry.self, WeightEntry.self])
     }
 }
