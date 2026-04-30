@@ -1,0 +1,306 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A001 /* NutriTrackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* NutriTrackApp.swift */; };
+		A002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002 /* Models.swift */; };
+		A003 /* CalendarHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003 /* CalendarHelpers.swift */; };
+		A004 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004 /* Theme.swift */; };
+		A005 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005 /* Persistence.swift */; };
+		A006 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006 /* HealthKitManager.swift */; };
+		A007 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007 /* Toast.swift */; };
+		A008 /* CalorieRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F008 /* CalorieRingView.swift */; };
+		A009 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F009 /* RootTabView.swift */; };
+		A010 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* HomeView.swift */; };
+		A011 /* MealSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011 /* MealSectionView.swift */; };
+		A012 /* FoodSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012 /* FoodSheets.swift */; };
+		A013 /* FoodLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* FoodLibraryView.swift */; };
+		A014 /* WeightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014 /* WeightView.swift */; };
+		A015 /* AppSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015 /* AppSettingsView.swift */; };
+		A020 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F020 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F001 /* NutriTrackApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutriTrackApp.swift; sourceTree = "<group>"; };
+		F002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		F003 /* CalendarHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarHelpers.swift; sourceTree = "<group>"; };
+		F004 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F005 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		F006 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		F007 /* Toast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toast.swift; sourceTree = "<group>"; };
+		F008 /* CalorieRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieRingView.swift; sourceTree = "<group>"; };
+		F009 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		F010 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F011 /* MealSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealSectionView.swift; sourceTree = "<group>"; };
+		F012 /* FoodSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodSheets.swift; sourceTree = "<group>"; };
+		F013 /* FoodLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLibraryView.swift; sourceTree = "<group>"; };
+		F014 /* WeightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightView.swift; sourceTree = "<group>"; };
+		F015 /* AppSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsView.swift; sourceTree = "<group>"; };
+		F020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F030 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F031 /* NutriTrack.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NutriTrack.entitlements; sourceTree = "<group>"; };
+		P001 /* NutriTrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NutriTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FW01 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G000 = {
+			isa = PBXGroup;
+			children = (
+				G100 /* NutriTrack */,
+				G200 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G100 /* NutriTrack */ = {
+			isa = PBXGroup;
+			children = (
+				F001 /* NutriTrackApp.swift */,
+				F002 /* Models.swift */,
+				F003 /* CalendarHelpers.swift */,
+				F004 /* Theme.swift */,
+				F005 /* Persistence.swift */,
+				F006 /* HealthKitManager.swift */,
+				F007 /* Toast.swift */,
+				F008 /* CalorieRingView.swift */,
+				F009 /* RootTabView.swift */,
+				F010 /* HomeView.swift */,
+				F011 /* MealSectionView.swift */,
+				F012 /* FoodSheets.swift */,
+				F013 /* FoodLibraryView.swift */,
+				F014 /* WeightView.swift */,
+				F015 /* AppSettingsView.swift */,
+				F020 /* Assets.xcassets */,
+				F030 /* Info.plist */,
+				F031 /* NutriTrack.entitlements */,
+			);
+			path = "";
+			sourceTree = "<group>";
+		};
+		G200 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				P001 /* NutriTrack.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T001 /* NutriTrack */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB01 /* Build configuration list for PBXNativeTarget "NutriTrack" */;
+			buildPhases = (
+				SRC1 /* Sources */,
+				FW01 /* Frameworks */,
+				RES1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NutriTrack;
+			productName = NutriTrack;
+			productReference = P001 /* NutriTrack.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PR01 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					T001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = CB02 /* Build configuration list for PBXProject "NutriTrack" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G000;
+			productRefGroup = G200 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T001 /* NutriTrack */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RES1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A020 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SRC1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A001 /* NutriTrackApp.swift in Sources */,
+				A002 /* Models.swift in Sources */,
+				A003 /* CalendarHelpers.swift in Sources */,
+				A004 /* Theme.swift in Sources */,
+				A005 /* Persistence.swift in Sources */,
+				A006 /* HealthKitManager.swift in Sources */,
+				A007 /* Toast.swift in Sources */,
+				A008 /* CalorieRingView.swift in Sources */,
+				A009 /* RootTabView.swift in Sources */,
+				A010 /* HomeView.swift in Sources */,
+				A011 /* MealSectionView.swift in Sources */,
+				A012 /* FoodSheets.swift in Sources */,
+				A013 /* FoodLibraryView.swift in Sources */,
+				A014 /* WeightView.swift in Sources */,
+				A015 /* AppSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		XC01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		XC02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		XC03 /* Debug NutriTrack */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NutriTrack.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				CODE_SIGNING_REQUIRED = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nutritrack.NutriTrack;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		XC04 /* Release NutriTrack */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NutriTrack.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				CODE_SIGNING_REQUIRED = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nutritrack.NutriTrack;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CB01 /* Build configuration list for PBXNativeTarget "NutriTrack" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XC03 /* Debug NutriTrack */,
+				XC04 /* Release NutriTrack */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB02 /* Build configuration list for PBXProject "NutriTrack" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XC01 /* Debug */,
+				XC02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = PR01 /* Project object */;
+}
